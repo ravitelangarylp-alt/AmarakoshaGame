@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>अमरकोश-शब्द-क्रीडा : स्वर्गवर्गः</title>
+
+    <!-- Google Fonts: Tiro Devanagari for Sanskrit text, Cinzel for decorative headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =============================================
+           CSS VARIABLES — easily change colors here
+           ============================================= */
+        :root {
+            --saffron:       #E85D04;
+            --deep-saffron:  #9D0208;
+            --gold:          #F4A60A;
+            --light-gold:    #FFF3CD;
+            --cream:         #FDF6EC;
+            --parchment:     #F5E6C8;
+            --brown:         #5C2D0A;
+            --green:         #2D6A4F;
+            --red:           #AE2012;
+            --text-dark:     #3B1500;
+            --shadow:        rgba(92, 45, 10, 0.2);
+        }
+
+        /* =============================================
+           GLOBAL RESET & BASE STYLES
+           ============================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tiro Devanagari Sanskrit', serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            min-height: 100vh;
+            /* Subtle mandala-inspired radial background */
+            background-image:
+                radial-gradient(ellipse at top, #fbe5c0 0%, var(--cream) 60%),
+                repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(244,166,10,0.03) 1deg, transparent 2deg);
+        }
+
+        /* =============================================
+           DECORATIVE TOP BORDER
+           ============================================= */
+        .top-border {
+            height: 8px;
+            background: linear-gradient(90deg, var(--deep-saffron), var(--gold), var(--saffron), var(--gold), var(--deep-saffron));
+        }
+
+        /* =============================================
+           MAIN LAYOUT WRAPPER
+           ============================================= */
+        .page-wrapper {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 20px 16px 60px;
+        }
+
+        /* =============================================
+           HEADER SECTION
+           ============================================= */
+        .header {
+            text-align: center;
+            padding: 30px 0 20px;
+            position: relative;
+        }
+
+        /* Decorative horizontal rule using pure CSS */
+        .header::after {
+            content: '❧ ॐ ❧';
+            display: block;
+            color: var(--gold);
+            font-size: 22px;
+            letter-spacing: 10px;
+            margin-top: 14px;
+        }
+
+        .header h1 {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: clamp(16px, 4vw, 26px);
+            color: var(--deep-saffron);
+            text-shadow: 0 2px 6px rgba(157,2,8,0.15);
+            line-height: 1.4;
+            letter-spacing: 1px;
+        }
+
+        .header h2 {
+            font-size: clamp(16px, 3.5vw, 22px);
+            color: var(--saffron);
+            margin-top: 8px;
+            font-weight: normal;
+            font-style: italic;
+        }
+
+        /* =============================================
+           GAME CARD (white panel)
+           ============================================= */
+        .game-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px var(--shadow), 0 0 0 3px var(--gold);
+            padding: 28px 24px;
+            margin-top: 24px;
+        }
+
+        /* =============================================
+           TIMER DISPLAY
+           ============================================= */
+        .timer-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .timer-label {
+            font-size: 14px;
+            color: var(--saffron);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        #timer-display {
+            font-family: 'Courier New', monospace;
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--deep-saffron);
+            /* Subtle pulsing glow */
+            animation: timerPulse 2s ease-in-out infinite;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        @keyframes timerPulse {
+            0%, 100% { text-shadow: 0 0 8px rgba(232,93,4,0.3); }
+            50%       { text-shadow: 0 0 16px rgba(232,93,4,0.7); }
+        }
+
+        .penalty-notice {
+            font-size: 12px;
+            color: var(--red);
+            text-align: center;
+            margin-bottom: 20px;
+            opacity: 0.85;
+        }
+
+        /* =============================================
+           INSTRUCTION TEXT
+           ============================================= */
+        .instructions {
+            text-align: center;
+            font-size: 15px;
+            color: var(--brown);
+            margin-bottom: 24px;
+            line-height: 1.7;
+            padding: 12px 16px;
+            background: var(--light-gold);
+            border-radius: 10px;
+            border-left: 4px solid var(--gold);
+        }
+
+        /* =============================================
+           PROGRESS BAR
+           ============================================= */
+        .progress-container {
+            margin-bottom: 22px;
+        }
+
+        .progress-label {
+            font-size: 13px;
+            color: var(--saffron);
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .progress-bar-bg {
+            background: var(--parchment);
+            border-radius: 20px;
+            height: 12px;
+            overflow: hidden;
+            border: 1px solid var(--gold);
+        }
+
+        #progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--green), #52b788);
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+
+        /* =============================================
+           WORD GRID (the clickable buttons)
+           ============================================= */
+        #word-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        /* Each word button */
+        .word-btn {
+            padding: 10px 18px;
+            font-family: 'Tiro Devanagari Sanskrit', serif;
+            font-size: 18px;
+            cursor: pointer;
+            background: var(--parchment);
+            color: var(--brown);
+            border: 2px solid var(--gold);
+            border-radius: 50px; /* pill shape */
+            transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+            box-shadow: 0 3px 8px var(--shadow);
+            font-weight: bold;
+            user-select: none;
+        }
+
+        .word-btn:hover:not(.correct):not(.incorrect-done) {
+            background: var(--gold);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(244,166,10,0.4);
+        }
+
+        .word-btn:active:not(.correct):not(.incorrect-done) {
+            transform: translateY(0);
+        }
+
+        /* Correct answer style */
+        .word-btn.correct {
+            background: var(--green) !important;
+            color: white !important;
+            border-color: #52b788 !important;
+            cursor: default;
+            box-shadow: 0 3px 10px rgba(45,106,79,0.4);
+        }
+
+        /* Wrong answer: red flash, then fade */
+        .word-btn.incorrect {
+            background: var(--red) !important;
+            color: white !important;
+            border-color: var(--red) !important;
+        }
+
+        /* Shake animation for wrong answers */
+        @keyframes shake {
+            0%   { transform: translateX(0); }
+            20%  { transform: translateX(-7px); }
+            40%  { transform: translateX(7px); }
+            60%  { transform: translateX(-5px); }
+            80%  { transform: translateX(5px); }
+            100% { transform: translateX(0); }
+        }
+
+        .shake {
+            animation: shake 0.45s ease;
+        }
+
+        /* =============================================
+           DIVIDER
+           ============================================= */
+        .divider {
+            text-align: center;
+            color: var(--gold);
+            font-size: 18px;
+            letter-spacing: 8px;
+            margin: 4px 0 20px;
+        }
+
+        /* =============================================
+           HIDDEN SHLOKA SECTION
+           ============================================= */
+        .shloka-section {
+            background: var(--parchment);
+            border: 2px dashed var(--saffron);
+            border-radius: 14px;
+            padding: 20px 16px;
+        }
+
+        .shloka-title {
+            text-align: center;
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: var(--saffron);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        /* The shloka text line */
+        #shloka-display {
+            font-size: clamp(16px, 3.5vw, 22px);
+            line-height: 2.5;
+            text-align: center;
+            word-spacing: 6px;
+        }
+
+        /* A hidden word shown as underscores */
+        .shloka-blank {
+            display: inline-block;
+            min-width: 70px;
+            border-bottom: 2px solid var(--brown);
+            color: transparent;           /* hides the text visually */
+            vertical-align: bottom;
+            margin: 0 4px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        /* When a correct word is found, it "reveals" with a fade-in */
+        .shloka-blank.revealed {
+            color: var(--green);
+            border-bottom: none;
+            font-weight: bold;
+            animation: revealWord 0.5s ease;
+        }
+
+        @keyframes revealWord {
+            from { opacity: 0; transform: translateY(-6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Punctuation marks (। ॥) shown normally */
+        .shloka-punct {
+            color: var(--deep-saffron);
+            margin: 0 6px;
+        }
+
+        /* =============================================
+           WIN OVERLAY
+           ============================================= */
+        #win-overlay {
+            display: none;  /* hidden until win */
+            position: fixed;
+            inset: 0;
+            background: rgba(60, 20, 0, 0.88);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 24px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        #win-overlay.show {
+            display: flex;
+        }
+
+        .win-card {
+            background: white;
+            border-radius: 20px;
+            padding: 36px 32px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 0 0 4px var(--gold), 0 20px 60px rgba(0,0,0,0.5);
+            animation: popIn 0.4s ease;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.85); opacity: 0; }
+            to   { transform: scale(1); opacity: 1; }
+        }
+
+        .win-card h2 {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 22px;
+            color: var(--deep-saffron);
+            margin-bottom: 10px;
+        }
+
+        .win-card p {
+            font-size: 16px;
+            color: var(--brown);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .win-time {
+            font-size: 42px;
+            font-family: 'Courier New', monospace;
+            color: var(--green);
+            font-weight: bold;
+            margin: 10px 0 20px;
+        }
+
+        /* Input and button in win screen */
+        .win-input {
+            width: 100%;
+            padding: 12px 16px;
+            font-family: 'Tiro Devanagari Sanskrit', serif;
+            font-size: 16px;
+            border: 2px solid var(--gold);
+            border-radius: 50px;
+            outline: none;
+            margin-bottom: 14px;
+            color: var(--brown);
+            text-align: center;
+        }
+
+        .win-input:focus {
+            border-color: var(--saffron);
+            box-shadow: 0 0 0 3px rgba(232,93,4,0.2);
+        }
+
+        .win-btn {
+            padding: 12px 32px;
+            font-family: 'Tiro Devanagari Sanskrit', serif;
+            font-size: 17px;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--saffron), var(--deep-saffron));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(157,2,8,0.35);
+        }
+
+        .win-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(157,2,8,0.45);
+        }
+
+        /* =============================================
+           LEADERBOARD SECTION
+           ============================================= */
+        #leaderboard-section {
+            margin-top: 30px;
+            display: none; /* hidden until there are scores */
+        }
+
+        .lb-title {
+            text-align: center;
+            font-size: 18px;
+            color: var(--saffron);
+            margin-bottom: 14px;
+            letter-spacing: 2px;
+        }
+
+        .lb-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        .lb-table th {
+            background: var(--parchment);
+            color: var(--brown);
+            padding: 10px;
+            border-bottom: 2px solid var(--gold);
+            font-weight: bold;
+        }
+
+        .lb-table td {
+            padding: 9px 10px;
+            text-align: center;
+            border-bottom: 1px solid #f0e0c0;
+        }
+
+        .lb-table tr:first-child td {
+            font-weight: bold;
+            color: var(--deep-saffron);
+        }
+
+        /* Medals for top 3 */
+        .medal-1::before { content: '🥇 '; }
+        .medal-2::before { content: '🥈 '; }
+        .medal-3::before { content: '🥉 '; }
+
+        /* =============================================
+           RESET BUTTON
+           ============================================= */
+        .reset-btn {
+            display: block;
+            margin: 20px auto 0;
+            padding: 10px 28px;
+            font-family: 'Tiro Devanagari Sanskrit', serif;
+            font-size: 15px;
+            cursor: pointer;
+            background: transparent;
+            color: var(--saffron);
+            border: 2px solid var(--saffron);
+            border-radius: 50px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: var(--saffron);
+            color: white;
+        }
+
+        /* =============================================
+           FOOTER
+           ============================================= */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 12px;
+            color: rgba(92,45,10,0.5);
+            letter-spacing: 1px;
+        }
+
+        /* =============================================
+           RESPONSIVE ADJUSTMENTS
+           ============================================= */
+        @media (max-width: 480px) {
+            .word-btn { font-size: 15px; padding: 8px 14px; }
+            #shloka-display { font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top decorative color bar -->
+    <div class="top-border"></div>
+
+    <div class="page-wrapper">
+
+        <!-- ====== HEADER ====== -->
+        <header class="header">
+            <h1>अमरकोश-शब्द-क्रीडा<br>स्वर्गवर्गः</h1>
+            <h2>देवता : लक्ष्मीः</h2>
+        </header>
+
+        <!-- ====== MAIN GAME CARD ====== -->
+        <div class="game-card">
+
+            <!-- Timer -->
+            <div class="timer-row">
+                <span class="timer-label">समयः</span>
+                <div id="timer-display">00:00</div>
+            </div>
+            <p class="penalty-notice">⚠ तप्पु उत्तरके ५ ಸೆಕೆಂಡ್ ದಂಡ (Wrong answer = +5 second penalty)</p>
+
+            <!-- Instructions -->
+            <div class="instructions">
+                लक्ष्म्याः समानार्थकशब्दान् चिनुत।<br>
+                <small>Find all synonyms of Lakshmi from the words below.</small>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-label" id="progress-label">०/८ शब्दाः प्राप्ताः (0 of 8 found)</div>
+                <div class="progress-bar-bg">
+                    <div id="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- ====== WORD GRID ====== -->
+            <div id="word-grid">
+                <!-- Buttons are generated by JavaScript below -->
+            </div>
+
+            <!-- Visual divider -->
+            <div class="divider">✦ ✦ ✦</div>
+
+            <!-- ====== HIDDEN SHLOKA SECTION ====== -->
+            <div class="shloka-section">
+                <div class="shloka-title">✦ गुप्तं श्लोकम् — Hidden Shloka ✦</div>
+                <div id="shloka-display">
+                    <!-- Shloka words are rendered by JavaScript -->
+                </div>
+            </div>
+
+        </div><!-- end .game-card -->
+
+        <!-- ====== LEADERBOARD ====== -->
+        <div id="leaderboard-section" class="game-card">
+            <div class="lb-title">🏆 विजेतृ-सूची — Leaderboard</div>
+            <table class="lb-table">
+                <thead>
+                    <tr>
+                        <th>स्थानम्</th>
+                        <th>नाम</th>
+                        <th>समयः</th>
+                    </tr>
+                </thead>
+                <tbody id="lb-body">
+                    <!-- Filled by JavaScript -->
+                </tbody>
+            </table>
+            <!-- Button to clear the leaderboard -->
+            <button class="reset-btn" onclick="clearLeaderboard()">🗑 Leaderboard साफ करें</button>
+        </div>
+
+        <footer class="footer">
+            अमरकोश-क्रीडा • स्वर्गवर्गः • लक्ष्मी-नामानि
+        </footer>
+
+    </div><!-- end .page-wrapper -->
+
+    <!-- ====== WIN OVERLAY (shown when all words found) ====== -->
+    <div id="win-overlay">
+        <div class="win-card">
+            <h2>🎉 जयः! — You Won!</h2>
+            <p>सर्वे लक्ष्मी-नामानि प्राप्तानि।<br>All 8 names of Lakshmi have been found!</p>
+            <div class="win-time" id="win-time-display">00:00</div>
+            <p style="font-style:italic; font-size:14px; color: var(--saffron);">
+                इन्दिरा लोकमाता मा क्षीरोदतनया रमा ।<br>
+                भार्गवी लोकजननी क्षीरसागरकन्यका ॥
+            </p>
+            <br>
+            <input
+                type="text"
+                id="player-name-input"
+                class="win-input"
+                placeholder="अपना नाम लिखें (Enter your name)"
+                maxlength="30"
+            />
+            <button class="win-btn" onclick="saveAndClose()">✦ सूची में जोड़ें ✦</button>
+        </div>
+    </div>
+
+    <script>
+        /* =============================================
+           GAME DATA
+           ============================================= */
+
+        // The 8 correct synonyms of Lakshmi from Amarakosha
+        const correctWords = [
+            "इन्दिरा", "लोकमाता", "मा", "क्षीरोदतनया",
+            "रमा", "भार्गवी", "लोकजननी", "क्षीरसागरकन्यका"
+        ];
+
+        // Distractor words (names of other goddesses — NOT Lakshmi)
+        const distractors = [
+            "उमा", "गौरी", "भवानी", "शारदा",
+            "सरस्वती", "काली", "रुद्राणी", "अपर्णा"
+        ];
+
+        // The shloka as an ordered array of tokens (words + punctuation)
+        // Punctuation tokens are "।" and "॥"
+        const shlokaTokens = [
+            "इन्दिरा", "लोकमाता", "मा", "क्षीरोदतनया", "रमा", "।",
+            "भार्गवी", "लोकजननी", "क्षीरसागरकन्यका", "॥"
+        ];
+
+        /* =============================================
+           GAME STATE VARIABLES
+           ============================================= */
+
+        let foundCount = 0;           // How many correct words the player has found
+        let timeInSeconds = 0;        // Current timer value (includes penalties)
+        let timerInterval = null;     // Reference to the setInterval for the timer
+        let gameOver = false;         // Prevents clicks after winning
+
+        /* =============================================
+           UTILITY: Shuffle an array in-place (Fisher-Yates)
+           ============================================= */
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                // Pick a random index from 0 to i
+                const j = Math.floor(Math.random() * (i + 1));
+                // Swap elements at i and j
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+        }
+
+        /* =============================================
+           TIMER: Start counting up
+           ============================================= */
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeInSeconds++;
+                refreshTimerDisplay();
+            }, 1000);
+        }
+
+        /* =============================================
+           TIMER: Render MM:SS in the display
+           ============================================= */
+        function refreshTimerDisplay() {
+            const mins = Math.floor(timeInSeconds / 60).toString().padStart(2, '0');
+            const secs = (timeInSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+        }
+
+        /* =============================================
+           SPEECH: Speak a Sanskrit/Hindi word aloud
+           ============================================= */
+        function speakText(text) {
+            // Cancel any ongoing speech first
+            window.speechSynthesis.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'hi-IN'; // Hindi voice — closest available for Sanskrit
+            utterance.rate = 0.8;     // Slightly slower for clarity
+            utterance.pitch = 1.0;
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        /* =============================================
+           SHLOKA: Build the hidden shloka display
+           Each correct word becomes a blank "______"
+           Punctuation is shown as-is
+           ============================================= */
+        function buildShlokaDisplay() {
+            const container = document.getElementById('shloka-display');
+            container.innerHTML = ''; // Clear previous content
+
+            shlokaTokens.forEach(token => {
+                const span = document.createElement('span');
+
+                if (token === '।' || token === '॥') {
+                    // Punctuation: shown immediately
+                    span.classList.add('shloka-punct');
+                    span.textContent = ' ' + token + ' ';
+                } else {
+                    // A correct word: starts hidden as a blank
+                    span.classList.add('shloka-blank');
+                    span.id = 'shloka-' + token; // e.g. id="shloka-रमा"
+                    span.textContent = token;     // Text is hidden via color:transparent in CSS
+                }
+
+                container.appendChild(span);
+                // Add a space between tokens for readability
+                container.appendChild(document.createTextNode(' '));
+            });
+        }
+
+        /* =============================================
+           SHLOKA: Reveal a specific word in the shloka
+           ============================================= */
+        function revealShlokaWord(word) {
+            const span = document.getElementById('shloka-' + word);
+            if (span) {
+                span.classList.add('revealed'); // CSS changes color from transparent to green
+            }
+        }
+
+        /* =============================================
+           WORD GRID: Create all word buttons
+           ============================================= */
+        function buildWordGrid() {
+            const grid = document.getElementById('word-grid');
+            grid.innerHTML = ''; // Clear previous buttons
+
+            // Combine correct words and distractors, then shuffle
+            const allWords = [...correctWords, ...distractors];
+            shuffleArray(allWords);
+
+            // Create one button per word
+            allWords.forEach(word => {
+                const btn = document.createElement('button');
+                btn.textContent = word;
+                btn.className = 'word-btn';
+                btn.setAttribute('data-word', word); // store word in data attribute
+
+                // Attach click handler
+                btn.addEventListener('click', () => handleWordClick(btn, word));
+
+                grid.appendChild(btn);
+            });
+        }
+
+        /* =============================================
+           CLICK HANDLER: What happens when a word is clicked
+           ============================================= */
+        function handleWordClick(btn, word) {
+            // Do nothing if game is over or button already marked correct
+            if (gameOver || btn.classList.contains('correct')) return;
+
+            if (correctWords.includes(word)) {
+                // ✅ CORRECT WORD
+                btn.classList.add('correct');
+                btn.disabled = true;       // Prevent further clicks
+
+                speakText(word);           // Pronounce the word
+                revealShlokaWord(word);    // Show it in the shloka
+
+                foundCount++;
+                updateProgress();
+
+                // Check if all 8 words have been found
+                if (foundCount === correctWords.length) {
+                    triggerWin();
+                }
+
+            } else {
+                // ❌ WRONG WORD (distractor)
+                btn.classList.add('incorrect', 'shake');
+
+                // Add 5-second penalty
+                timeInSeconds += 5;
+                refreshTimerDisplay();
+
+                // Show a brief red flash, then remove the classes
+                setTimeout(() => {
+                    btn.classList.remove('incorrect', 'shake');
+                }, 500);
+            }
+        }
+
+        /* =============================================
+           PROGRESS: Update the progress bar and label
+           ============================================= */
+        function updateProgress() {
+            const total = correctWords.length; // 8
+            const pct = (foundCount / total) * 100;
+
+            document.getElementById('progress-fill').style.width = pct + '%';
+
+            // Sanskrit numeral display (०-८)
+            const devanagariNums = ['०','१','२','३','४','५','६','७','८'];
+            document.getElementById('progress-label').textContent =
+                `${devanagariNums[foundCount]}/${devanagariNums[total]} शब्दाः प्राप्ताः (${foundCount} of ${total} found)`;
+        }
+
+        /* =============================================
+           WIN: Triggered when all correct words found
+           ============================================= */
+        function triggerWin() {
+            gameOver = true;
+            clearInterval(timerInterval); // Stop the timer
+
+            // Reveal all shloka words (they should all be revealed already, but just in case)
+            correctWords.forEach(w => revealShlokaWord(w));
+
+            // Wait 0.8s, then speak the full shloka
+            setTimeout(() => {
+                speakText("इन्दिरा लोकमाता मा क्षीरोदतनया रमा । भार्गवी लोकजननी क्षीरसागरकन्यका ॥");
+            }, 800);
+
+            // Show win overlay after a short delay
+            setTimeout(() => {
+                const overlay = document.getElementById('win-overlay');
+                overlay.classList.add('show');
+
+                // Show final time in win card
+                const mins = Math.floor(timeInSeconds / 60).toString().padStart(2, '0');
+                const secs = (timeInSeconds % 60).toString().padStart(2, '0');
+                document.getElementById('win-time-display').textContent = `${mins}:${secs}`;
+
+                // Focus the name input
+                document.getElementById('player-name-input').focus();
+            }, 1500);
+        }
+
+        /* =============================================
+           LEADERBOARD: Save player's score to localStorage
+           ============================================= */
+        function saveScore(name, timeSecs) {
+            // Load existing scores (or start fresh)
+            let scores = JSON.parse(localStorage.getItem('amarakoshaScores_v2')) || [];
+
+            // Add new score
+            scores.push({ name: name.trim(), time: timeSecs });
+
+            // Sort by lowest time first (fastest winner at top)
+            scores.sort((a, b) => a.time - b.time);
+
+            // Keep only top 5
+            scores = scores.slice(0, 5);
+
+            // Save back to localStorage
+            localStorage.setItem('amarakoshaScores_v2', JSON.stringify(scores));
+        }
+
+        /* =============================================
+           LEADERBOARD: Render the leaderboard table
+           ============================================= */
+        function renderLeaderboard() {
+            const scores = JSON.parse(localStorage.getItem('amarakoshaScores_v2')) || [];
+            const section = document.getElementById('leaderboard-section');
+            const tbody = document.getElementById('lb-body');
+
+            if (scores.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+
+            section.style.display = 'block';
+            tbody.innerHTML = '';
+
+            const medals = ['medal-1', 'medal-2', 'medal-3'];
+
+            scores.forEach((score, index) => {
+                // Format time as MM:SS
+                const mins = Math.floor(score.time / 60).toString().padStart(2, '0');
+                const secs = (score.time % 60).toString().padStart(2, '0');
+                const timeStr = `${mins}:${secs}`;
+
+                // Add medal class for top 3
+                const medalClass = medals[index] || '';
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="${medalClass}">${index + 1}</td>
+                    <td>${score.name}</td>
+                    <td>${timeStr}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        /* =============================================
+           WIN OVERLAY: Save score and close overlay
+           Called when player clicks the "Add to List" button
+           ============================================= */
+        function saveAndClose() {
+            const nameInput = document.getElementById('player-name-input');
+            const name = nameInput.value.trim();
+
+            if (!name) {
+                // Prompt if no name entered
+                nameInput.placeholder = '⚠ कृपया नाम लिखें! (Please enter a name)';
+                nameInput.focus();
+                return;
+            }
+
+            saveScore(name, timeInSeconds);
+            renderLeaderboard();
+
+            // Close the overlay
+            document.getElementById('win-overlay').classList.remove('show');
+        }
+
+        /* =============================================
+           LEADERBOARD: Clear all saved scores
+           ============================================= */
+        function clearLeaderboard() {
+            if (confirm('क्या आप Leaderboard साफ करना चाहते हैं? (Clear all scores?)')) {
+                localStorage.removeItem('amarakoshaScores_v2');
+                renderLeaderboard();
+            }
+        }
+
+        /* =============================================
+           Allow pressing Enter in the name input
+           ============================================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('player-name-input').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') saveAndClose();
+            });
+        });
+
+        /* =============================================
+           INIT: Start the game when page loads
+           ============================================= */
+        function initGame() {
+            foundCount = 0;
+            timeInSeconds = 0;
+            gameOver = false;
+
+            refreshTimerDisplay();
+            updateProgress();
+            buildShlokaDisplay();
+            buildWordGrid();
+            renderLeaderboard();   // Show leaderboard if scores exist
+            startTimer();
+        }
+
+        // 🚀 Launch the game!
+        initGame();
+    </script>
+
+</body>
+</html>
